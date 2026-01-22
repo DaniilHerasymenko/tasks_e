@@ -1,0 +1,18 @@
+{
+  "name": "module4",
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.2",
+    "@wdio/browser-runner": "^9.23.2",
+    "@wdio/cli": "^9.23.2",
+    "@wdio/cucumber-framework": "^9.23.2",
+    "@wdio/mocha-framework": "^9.23.2",
+    "@wdio/spec-reporter": "^9.23.2",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "wdio-safaridriver-service": "^1.0.0"
+  },
+  "scripts": {
+    "wdio": "wdio run ./wdio.conf.js"
+  }
+}
