@@ -1,0 +1,13 @@
+{
+  "name": "module11",
+  "version": "1.0.0",
+  "description": "",
+  "main": "eslint.config.js",
+  "scripts": {
+    "lint": "npm run lint:prettier && npm run lint:eslint"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
