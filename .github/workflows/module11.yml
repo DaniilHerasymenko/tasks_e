@@ -1,12 +1,10 @@
 name: CI Pipeline
-
 on:
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
 
-# This ensures all 'run' steps happen inside the module11 folder
 defaults:
   run:
     working-directory: ./module11
@@ -20,7 +18,6 @@ jobs:
         with:
           node-version: 18
           cache: 'npm'
-          # Updated to match your screenshot
           cache-dependency-path: './module11/package-lock.json'
       - run: npm ci
       - run: npm run lint
