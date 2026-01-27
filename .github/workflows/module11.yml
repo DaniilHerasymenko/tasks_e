@@ -1,4 +1,3 @@
-# .github/workflows/ci.yml
 name: CI Pipeline
 
 on:
@@ -6,6 +5,11 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+
+# This ensures all 'run' steps happen inside the module11 folder
+defaults:
+  run:
+    working-directory: ./module11
 
 jobs:
   lint:
@@ -16,30 +20,33 @@ jobs:
         with:
           node-version: 18
           cache: 'npm'
-          cache-dependency-path: './tasks_e/package-lock.json'
+          # Updated to match your screenshot
+          cache-dependency-path: './module11/package-lock.json'
       - run: npm ci
       - run: npm run lint
 
   ui-tests:
     runs-on: ubuntu-latest
-    needs: lint  # Run after lint passes
+    needs: lint
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 18
           cache: 'npm'
+          cache-dependency-path: './module11/package-lock.json'
       - run: npm ci
-      - run: echo "UI tests here"  # Replace with your UI test command
+      - run: echo "UI tests here"
 
   api-tests:
     runs-on: ubuntu-latest
-    needs: lint  # Run after lint passes
+    needs: lint
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 18
           cache: 'npm'
+          cache-dependency-path: './module11/package-lock.json'
       - run: npm ci
-      - run: echo "API tests here"  # Replace with your API test command
+      - run: echo "API tests here"
