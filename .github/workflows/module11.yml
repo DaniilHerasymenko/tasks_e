@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 18
           cache: 'npm'
-      - run: npm ci --no-lockfile-check
+      - run: npm ci
       - run: npm run lint
 
   ui-tests:
